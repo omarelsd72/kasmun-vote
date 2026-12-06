@@ -1,0 +1,20 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  // Only the settings this app depends on. `supabase config push` leaves everything else as it is.
+  "project_id": "kasmun-vote",
+  "auth": {
+    "site_url": "https://kasmun-vote.vercel.app",
+    "additional_redirect_urls": [
+      "https://kasmun-vote.vercel.app/auth/callback",
+      "http://localhost:3000/auth/callback"
+    ],
+    // Voters: one anonymous account per device, no email.
+    "enable_anonymous_sign_ins": true,
+    "rate_limit": {
+      // per IP per hour; a whole school can share one Wi-Fi address
+      "anonymous_users": 1000
+    },
+    // No email sign-in: voters are per device, the organiser uses the admin password.
+    "email": { "enabled": false }
+  }
+}
